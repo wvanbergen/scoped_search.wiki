@@ -47,5 +47,3 @@ Phrases, using quotes, are dealt with like single keywords, e.g. <code>"Great pl
 SELECT * FROM people 
  WHERE (name LIKE '%Great plugin%' OR description LIKE '%Great plugin%')
 </pre>
-
-h2. Date queries
