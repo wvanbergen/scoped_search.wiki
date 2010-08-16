@@ -92,4 +92,4 @@ h2. License
 
 This plugin is released under the MIT license. 
 
-If you want to hack on this plugin or change it to suit your needs, see the [[Development] page for some pointers. You can contact "wvanbergen":http://github.com/wvanbergen or "weshays":http://github.com/weshays by sending a github message.
+If you want to hack on this plugin or change it to suit your needs, see the [[Development]] page for some pointers. You can contact "wvanbergen":http://github.com/wvanbergen or "weshays":http://github.com/weshays by sending a github message.
