@@ -1,10 +1,13 @@
 *scoped_search* is a simple Rails plugin that will make it easy to search your ActiveRecord models. Searching is performed using a query string, which should be passed to the named_scope <tt>search_for</tt> that uses SQL %LIKE% conditions for searching (ILIKE for Postgres). You can specify what fields should be used for searching.
 
-h2.Topics
+h2. Topics
 
 * [[Usage]]
 * [[Query language]]
 * [[Design and internals]]
+
+* [[Changelog]]
+* [[Development]]
 
 <a id="INSTALLATION"/> </a>
 h2. Installing scoped_search
