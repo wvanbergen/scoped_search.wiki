@@ -2,7 +2,51 @@ Scoped search requires you to define the fields you want to search in:
 
 <pre><code>
 class User < ActiveRecord::Base
+  scoped_search :on => :first_name
+  scoped_search :on => :last_name
+end
+</code></pre>
+
+h3. Setting the default operator
+
+By default, scoped search uses the @LIKE@ operator for textual fields, and the equals operator for other fields types. You can ovverride this behavior as follows:
+
+<pre><code>
+class User < ActiveRecord::Base
+  scoped_search :on => :username, :default_operator => :eq
+end
+</code></pre>
+
+h3. Only search a field if it is explicitly mentioned
+
+By default, scoped search will search in every specified field if no explicit field is given in the query. You can specify that scoped search should only look in a field if it is explicitly mentioned in a query (e.g. <code>username = root</code> instead of <code>root</code>).
+
+<pre><code>
+class User < ActiveRecord::Base
+  scoped_search :on => :username, :only_explicit => true
+end
+</code></pre>
+
+h3. Searching in relations
+
+It is possible to search in fields of related tables as well. Every Rails relationship type is supported: i.e. @has_many@, @belongs_to@, @has_one@, @has_and_belongs_to_many@, <code>has_many => :through</code>.
+
+class User < ActiveRecord::Base
+  belongs_to :account_type
+  has_and_belongs_to_many :groups
+
+  scoped_search :in => :groups, :on => :description
+  scoped_search :in => :account_type, :on => :name
+end
+
+h3. Shorthand notation
+
+As shorthand, you can use an array to specify multiple fields in one line using an array:
+
+<pre><code>
+class User < ActiveRecord::Base
   scoped_search :on => [:first_name, :last_name]
+  scoped_search :in => :groups, :on => [:name, :description]
 end
 </code></pre>
 
