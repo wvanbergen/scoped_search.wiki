@@ -20,10 +20,10 @@ SELECT * FROM people
    AND (name LIKE '%scoped_search%' OR description LIKE '%scoped_search%')
 </pre>
 
-You can create phrases including spaces by using quotes. <code>"Great guy"</code>:
+You can create phrases including spaces by using quotes. <code>"Great plugin"</code>:
 <pre>
 SELECT * FROM people 
- WHERE (name LIKE '%Great guy%' OR description LIKE '%Great guy%')
+ WHERE (name LIKE '%Great plugin%' OR description LIKE '%Great plugin%')
 </pre>
 
 h2. Operators
