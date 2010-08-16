@@ -1,25 +1,32 @@
 The following changes were incorporated in each scoped_search release.
 
 h2. Upcoming version
+
 - "RDoc documentation": http://wvanbergen.github.com/scoped_search
 - Reoganized testuite
 
 h2. Version 1.0
+
 - Improved testsuite
 
 h2. Version 0.7
+
 - Use ILIKE operator in PostgreSQL for case insensitive search.
 - Tests can be run on different DBMSs.
 
 h2. Version 0.6
+
 - Search in associated models as well using ActiveRecord associations.
 
 h2. Version 0.3
+
 - Detection of column types so they can be handled properly
 - Date based queries supported on date and time fields
 
 h2. Version 0.2
+
 - OR keyword supported in query language
 
 h2. Version 0.1.0
+
 - Initial version
