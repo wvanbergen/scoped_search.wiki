@@ -44,6 +44,8 @@ end
 
 </code></pre>
 
+Note: There is also an *only* option but it is the default and it is not required.
+
 Now, the *search_for* scope is available for queries. You should pass a query string to the scope. 
 This can be empty or nil, in which case all no search conditions are set (and all records will be returned).
 
