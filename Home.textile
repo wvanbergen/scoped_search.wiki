@@ -35,6 +35,15 @@ end
 
 </code></pre>
 
+If you want to load a lot, or all, of the columns in a table you can specify the *:except* option:
+
+<pre><code>
+class User < ActiveRecord::Base
+  searchable_on :except => [:id, :created_at, :updated_at]  
+end
+
+</code></pre>
+
 Now, the *search_for* scope is available for queries. You should pass a query string to the scope. 
 This can be empty or nil, in which case all no search conditions are set (and all records will be returned).
 
