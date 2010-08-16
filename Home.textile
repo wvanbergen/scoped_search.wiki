@@ -9,10 +9,16 @@ This simple plugin will make it easy to search your ActiveRecord models. Searchi
 <a id="INSTALLATION"/> </a>
 h2. Installing scoped_search
 
+Add the following code to your Rails configuration in <code>environment.rb</code>:
 <pre><code>
-gem install wvanbergen-scoped_search
-
+Rails::Initializer.run do |config|
+  ...
+  config.gem 'wvanbergen-scoped_search', :lib => 'scoped_search', :source => 'http://gems.github.com/'
+end
 </code></pre>
+
+Run <code>rake gems:install</code> to install the plugin. <br /> 
+Alternatively, you can invoke gem yourself: <code>gem install wvanbergen-scoped_search --source http://gems.github.com</code>
 
 <a id="USAGE"/> </a>
 h2. Usage
