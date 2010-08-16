@@ -49,7 +49,7 @@ The search query language is simple. It supports these constructs:
 * words: some search keywords
 * phrases: "a single search phrase"
 * negation: "look for this" -"but do not look for this phrase and this" -word
-* -or- words/phrases: word/phrase OR word/phrase.  Example: "Hello World" OR "Hello Moon"
+* OR words/phrases: word/phrase OR word/phrase.  Example: "Hello World" OR "Hello Moon"
 * dates: mm/dd/yyyy, dd/mm/yyyy, yyyy/mm/dd, yyyy-mm-dd
 * date ranges: > date, >= date, < date, <= date, date TO date.  Examples: > mm/dd/yyyy, < yyyy-mm-dd
 
