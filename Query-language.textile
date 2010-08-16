@@ -6,17 +6,18 @@ h2. Simple keywords search
 
 In these example, the @name@ and @description@ field of the Person model are search by calling <code>searchable_on :name, :description</code>.
 
-<code>Willem</code>:
+Single keyword. <code> scoped_search </code>:
 <pre>
 SELECT * FROM people 
- WHERE (name LIKE '%Willem%' OR description LIKE '%Willem%')
+ WHERE (name LIKE '% scoped_search%' OR description LIKE '% scoped_search%')
 </pre>
 
-<code>Willem Wes</code>:
+Multiple keywords. <code>Willem Wes scoped_search</code>:
 <pre>
 SELECT * FROM people 
  WHERE (name LIKE '%Willem%' OR description LIKE '%Willem%')
    AND (name LIKE '%Wes%' OR description LIKE '%Wes%')
+   AND (name LIKE '% scoped_search%' OR description LIKE '% scoped_search%')
 </pre>
 
 You can create phrases including spaces by using quotes. <code>"Great guy"</code>:
