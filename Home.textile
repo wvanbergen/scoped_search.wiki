@@ -20,7 +20,7 @@ end
 
 Run <code>rake gems:install</code> to install the gem. 
 
-Another alternative is to install scoped_search as a Rails plugin:
+Another alternative is to install scoped_search as a Rails plugin:<br />
 <code>script/plugin install git://github.com/wvanbergen/scoped_search.git</code>
 
 <a id="USAGE"/> </a>
