@@ -29,21 +29,21 @@ h2. SQL query generation
 In these example, the @name@ and @description@ field of the Person model are being searched by calling <code>scoped_search :on => [:name, :description]</code>.
 
 Single keyword. <code> scoped_search</code>:
-<pre>
+<pre><code>
 SELECT * FROM people 
  WHERE (name LIKE '%scoped_search%' OR description LIKE '% scoped_search%')
-</pre>
+</code></pre>
 
 Multiple keywords. <code>Willem Wes scoped_search</code>:
-<pre>
-SELECT * FROM people 
+<pre><code>
+SELECT * FROM people
  WHERE (name LIKE '%Willem%' OR description LIKE '%Willem%')
    AND (name LIKE '%Wes%' OR description LIKE '%Wes%')
    AND (name LIKE '%scoped_search%' OR description LIKE '%scoped_search%')
-</pre>
+</code></pre>
 
 Phrases, using quotes, are dealt with like single keywords, e.g. <code>"Great plugin"</code>:
-<pre>
+<pre><code>
 SELECT * FROM people 
  WHERE (name LIKE '%Great plugin%' OR description LIKE '%Great plugin%')
-</pre>
+</code></pre>
