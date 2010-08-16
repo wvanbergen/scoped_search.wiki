@@ -7,6 +7,17 @@ class User < ActiveRecord::Base
 end
 </code></pre>
 
+h3. Setting a field alias
+
+It is possible to set a field alias, so that the alias can used in queries as well besides the actual field name:
+
+<pre><code>
+class User < ActiveRecord::Base
+  scoped_search :on => :username, :alias => :login
+  scoped_search :on => :last_name, :aliases => [:surname, :name]
+end
+</code></pre>
+
 h3. Setting the default operator
 
 By default, scoped search uses the @LIKE@ operator for textual fields, and the equals operator for other fields types. You can ovverride this behavior as follows:
