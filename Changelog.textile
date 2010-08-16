@@ -12,7 +12,7 @@ The following changes were incorporated in each *scoped_search* release.
 
 h3. Version 1.0
 
-* "RDoc documentation": http://wvanbergen.github.com/scoped_search
+* "RDoc documentation":http://wvanbergen.github.com/scoped_search
 * Improved testsuite
 
 h3. Version 0.7
