@@ -1,0 +1,23 @@
+The <strong>scoped_search</strong> plugin consists of three parts:
+
+* The query language parser;
+* The SQL conditions builder;
+* The part that bolts the functionality onto ActiveRecord.
+
+h2. Query language parser
+
+File: "<code>lib/scoped_search/query_language_parser.rb</code>":http://github.com/wvanbergen/scoped_search/tree/master/lib/scoped_search/query_language_parser.rb
+
+This file parses the query string and returns the result as an array of search terms.
+
+h2. SQL conditions builder
+
+File: "<code>lib/scoped_search/query_conditions_builder.rb</code>":http://github.com/wvanbergen/scoped_search/tree/master/lib/scoped_search/query_conditions_builder.rb
+
+Creates WHERE clause conditions for every field that must be searched, using the array of search terms. This part is a bit DBMS specific.
+
+h2. Integration with ActiveRecord
+
+File: "<code>lib/scoped_search.rb</code>":http://github.com/wvanbergen/scoped_search/tree/master/lib/scoped_search.rb</code>
+
+Adds the <code>searchable_on</code> method to the the <code>ActiveRecord::Base</code> class. Calling this method on a subclass will create the <code>search_for</code> named scope.
