@@ -1,6 +1,6 @@
 The query language is simple, but supports several constructs. The query language parser will split the search string into keywords. It will build a query that matches any record that has at least one occurrence of all of these keywords (using the SQL @AND@ operator) in any of the search fields (using the SQL @OR@ operator. The query language supports some operators to alter this behavior.
 
-The searching is performed with the SQL @LIKE@ operator, or @ILIKE@ in PostgreSQL. Searching therefore is case insensitive, but this can be different in some DBMS configurations however.
+The searching is performed with the SQL @LIKE@ operator, or @ILIKE@ in PostgreSQL. Searching therefore is case insensitive, but this can be different in some DBMS's configurations. For example, the MySQL collation settings can have an impact on this.
 
 h2. Simple keywords search
 
