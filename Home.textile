@@ -72,7 +72,7 @@ class Project < ActiveRecord::Base
   searchable_on :name, :description
   named_scope :accessible_by, lambda { |user| ... }
 end
-
+  
 # using chained named_scopes and will_paginate
 Project.accessible_by(current_user).search_for(params[:q]).paginate(:page => params[:page], :include => :tasks)
 
@@ -81,4 +81,6 @@ Project.accessible_by(current_user).search_for(params[:q]).paginate(:page => par
 <a id="LICENSE"/> </a>
 h2. License
 
-This plugin is released under the MIT license. Please contact (willem AT vanbergen DOT org) if you have any suggestions or remarks. 
+This plugin is released under the MIT license. 
+
+If you want to hack on this plugin or change it to suit your needs, see [[Hacking]] for some details about the internals. Please contact (willem AT vanbergen DOT org) if you have any suggestions or remarks. 
