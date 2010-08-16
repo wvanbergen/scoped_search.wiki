@@ -14,18 +14,16 @@ h2. Topics
 h2. Installing scoped_search
 
 The recommended method to enable scoped_search in your project is adding the <strong>scoped_search</strong> gem to your environment. Add the following code to your Rails configuration in <code>config/environment.rb</code>:
-<pre><code>
-Rails::Initializer.run do |config|
+<pre><code>Rails::Initializer.run do |config|
   ...
-  config.gem 'wvanbergen-scoped_search', :lib => 'scoped_search', 
-              :source => 'http://gems.github.com/'
+  config.gem 'scoped_search', :source => 'http://gemcutter.org/'
 end
 </code></pre>
 
 Run <code>rake gems:install</code> to install the gem. 
 
-Another alternative is to install scoped_search as a Rails plugin:<br />
-<code>script/plugin install git://github.com/wvanbergen/scoped_search.git</code>
+*Deprecated*: alternatively, install scoped_search as a Rails plugin:
+<pre><code>script/plugin install git://github.com/wvanbergen/scoped_search.git</code></pre>
 
 h2. Additional resources
 
