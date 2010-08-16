@@ -4,7 +4,7 @@ The searching is performed with the SQL @LIKE@ operator, or @ILIKE@ in PostgreSQ
 
 h2. Simple keywords search
 
-In these example, the @name@ and @description@ field of the Person model are search by calling <code>searchable_on :name, :description</code>.
+In these example, the @name@ and @description@ field of the Person model are being searched by calling <code>searchable_on :name, :description</code>.
 
 Single keyword. <code> scoped_search</code>:
 <pre>
