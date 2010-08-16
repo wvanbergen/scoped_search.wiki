@@ -11,6 +11,7 @@ h2. Installing scoped_search
 
 <pre><code>
 gem install wvanbergen-scoped_search
+
 </code></pre>
 
 <a id="USAGE"/> </a>
@@ -22,6 +23,7 @@ First, you have to specify in what columns should be searched:
 class User < ActiveRecord::Base
   searchable_on :first_name, :last_name
 end
+
 </code></pre>
 
 Now, the *search_for* scope is available for queries. You should pass a query string to the scope. 
@@ -29,6 +31,7 @@ This can be empty or nil, in which case all no search conditions are set (and al
 
 <pre><code>
 User.search_for(params[:q]).each { |project| ... }
+
 </code></pre>
 
 You can also search on associate models.  This works with *belongs_to*, *has_one*, *has_many*, 
@@ -39,6 +42,7 @@ class User < ActiveRecord::Base
   has_many: notes
   searchable_on :first_name, :last_name, :notes_title, :notes_content
 end
+
 </code></pre>
 
 The search query language is simple. It supports these constructs:
@@ -62,6 +66,7 @@ end
 
 # using chained named_scopes and will_paginate
 Project.accessible_by(current_user).search_for(params[:q]).paginate(:page => params[:page], :include => :tasks)
+
 </code></pre>
 
 <a id="LICENSE"/> </a>
