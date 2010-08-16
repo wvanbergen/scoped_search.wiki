@@ -35,7 +35,7 @@ end
 
 </code></pre>
 
-If you want to load a lot, or all, of the columns in a table you can specify the *:except* option:
+If you want to load a lot, or all, of the columns in a table you can specify the *except* option:
 
 <pre><code>
 class User < ActiveRecord::Base
