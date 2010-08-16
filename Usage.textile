@@ -49,5 +49,6 @@ class Project < ActiveRecord::Base
 end
 
 # using chained named_scopes and will_paginate
-Project.accessible_by(current_user).search_for(params[:q]).paginate(:page => params[:page], :include => :tasks)
+Project.accessible_by(current_user).search_for(params[:q]).paginate(
+          :page => params[:page], :include => :tasks)
 </code></pre>
