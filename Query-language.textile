@@ -19,6 +19,10 @@ Some notes:
 | !=, <> | :ne | The inverse/negation of the = operator |
 | ~ | :like | Case insensitive occurrence/contains search for textual fields (i.e. LIKE/ILIKE) |
 | !~ | :unlike | The inverse/negation of the ~ operator (NOT LIKE/ILIKE) |
+| > | :gt | Greater than. Only supported for numerical and temporal fields |
+| < | :lt | Less than. Only supported for numerical and temporal fields |
+| >= | :gte | Greater than or equals. Only supported for numerical and temporal fields |
+| <= | :lte | Less than or equals. Only supported for numerical and temporal fields |
 
 If no operator is given, the query builder will determine a default operator based on the field type, i.e. @~@ for textual fields, @=@ for other field types. This default operator can be overridden in the [[search definition]].
 
