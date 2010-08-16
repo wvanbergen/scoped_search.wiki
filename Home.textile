@@ -10,6 +10,7 @@ h2. Topics
 * [[Development]]
 
 <a id="INSTALLATION"/> </a>
+
 h2. Installing scoped_search
 
 The recommended method to enable scoped_search in your project is adding the <strong>scoped_search</strong> gem to your environment. Add the following code to your Rails configuration in <code>config/environment.rb</code>:
