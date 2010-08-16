@@ -17,7 +17,7 @@ Multiple keywords. <code>Willem Wes scoped_search</code>:
 SELECT * FROM people 
  WHERE (name LIKE '%Willem%' OR description LIKE '%Willem%')
    AND (name LIKE '%Wes%' OR description LIKE '%Wes%')
-   AND (name LIKE '% scoped_search%' OR description LIKE '% scoped_search%')
+   AND (name LIKE '%scoped_search%' OR description LIKE '%scoped_search%')
 </pre>
 
 You can create phrases including spaces by using quotes. <code>"Great guy"</code>:
