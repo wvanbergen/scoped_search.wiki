@@ -13,12 +13,14 @@ Add the following code to your Rails configuration in <code>environment.rb</code
 <pre><code>
 Rails::Initializer.run do |config|
   ...
-  config.gem 'wvanbergen-scoped_search', :lib => 'scoped_search', :source => 'http://gems.github.com/'
+  config.gem 'wvanbergen-scoped_search', :lib => 'scoped_search', 
+              :source => 'http://gems.github.com/'
 end
 </code></pre>
 
-Run <code>rake gems:install</code> to install the plugin. <br /> 
-Alternatively, you can invoke gem yourself: <code>gem install wvanbergen-scoped_search --source http://gems.github.com</code>
+Run <code>rake gems:install</code> to install the plugin.
+
+Alternatively, you can invoke gem yourself: <br /><code>gem install wvanbergen-scoped_search --source http://gems.github.com</code>
 
 <a id="USAGE"/> </a>
 h2. Usage
