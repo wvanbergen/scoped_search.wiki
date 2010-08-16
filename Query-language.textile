@@ -1,0 +1,18 @@
+The query language is simple, but supports several constructs. The query language parser will split the search string into keywords. It will build a query that matches any record that has at least one occurrence of all of these keywords (using the SQL @AND@ operator) in any of the search fields (using the SQL @OR@ operator. The query language supports some operators to alter this behavior.
+
+h2. Simple keywords search
+
+In these example, the @name@ and @description@ field of the Person model are search by calling <code>searchable_on :name, :description</code>.
+
+<code>Willem</code>:
+<pre>
+SELECT * FROM people 
+ WHERE (name LIKE '%Willem%' OR description LIKE '%Willem%')
+</pre>
+
+<code>Willem Wes</code>:
+<pre>
+SELECT * FROM people 
+ WHERE (name LIKE ('%Willem%' OR description LIKE '%Willem%')
+   AND (name LIKE ('%Wes%' OR description LIKE '%Wes%')
+</pre>
