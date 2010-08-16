@@ -1,32 +1,38 @@
-The following changes were incorporated in each scoped_search release.
+This page describes the changes that have been made to *scoped_search* over its history.
 
 h2. Upcoming version
 
-- "RDoc documentation": http://wvanbergen.github.com/scoped_search
-- Reoganized testuite
+The following changes will be included in the next release.
 
-h2. Version 1.0
+* None as of yet
 
-- Improved testsuite
+h2. Previous versions
 
-h2. Version 0.7
+The following changes were incorporated in each *scoped_search* release.
 
-- Use ILIKE operator in PostgreSQL for case insensitive search.
-- Tests can be run on different DBMSs.
+h3. Version 1.0
 
-h2. Version 0.6
+* "RDoc documentation": http://wvanbergen.github.com/scoped_search
+* Improved testsuite
 
-- Search in associated models as well using ActiveRecord associations.
+h3. Version 0.7
 
-h2. Version 0.3
+* Use the @ILIKE@ operator in PostgreSQL for case insensitive search.
+* Tests can be run on different DBMSs.
 
-- Detection of column types so they can be handled properly
-- Date based queries supported on date and time fields
+h3. Version 0.6
 
-h2. Version 0.2
+* Search in associated models as well using @ActiveRecord@ associations.
 
-- OR keyword supported in query language
+h3. Version 0.3
 
-h2. Version 0.1.0
+* Detection of column types so they can be handled properly
+* Date based queries supported on date and time fields
 
-- Initial version
+h3. Version 0.2
+
+* @OR@ keyword supported in query language
+
+h3. Version 0.1.0
+
+* Initial version
