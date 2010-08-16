@@ -2,7 +2,16 @@ The query language is simple, but supports several constructs. The query languag
 
 The searching is performed with the SQL @LIKE@ operator, or @ILIKE@ in PostgreSQL. Searching therefore is case insensitive, but this can be different in some DBMS's configurations. For example, the MySQL collation settings can have an impact on this.
 
-h2. Simple keywords search
+Supported constructs and keywords:
+
+* words: <code>some search keywords</code>
+* phrases: <code>"a single search phrase"</code>
+* negation: <code>"look for this" -"but do not look for this phrase and this" -word</code>
+* OR words/phrases: <code>"Hello World" OR "Hello Moon"</code>
+* dates: mm/dd/yyyy, dd/mm/yyyy, yyyy/mm/dd, yyyy-mm-dd
+* date ranges: > date, >= date, < date, <= date, date TO date.  Examples: @> 09/27/1980@, @< 980-09-27@
+
+h2. Simple keyword search
 
 In these example, the @name@ and @description@ field of the Person model are being searched by calling <code>searchable_on :name, :description</code>.
 
