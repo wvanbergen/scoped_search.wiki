@@ -3,7 +3,7 @@ If you want to help out on this project, fork it! Please notify me of any change
 h2. Resources
 
 * [[Design and internals]] describes the design of the plugin and how it works. This may help you get started
-* "RDoc documentation":http://wvanbergen.github.com/scoped_search is available
+* "RDoc documentation":http://rdoc.info/projects/wvanbergen/scoped_search is available
 
 h2. TODO
 
