@@ -2,18 +2,29 @@ The query language is simple, but supports several constructs to make more compl
 
 h3. Keywords and phrases
 
-The query language will separate keywords by whitespace, so @full moon@ will be parsed as a list of two keywords. To make it a single phrase, add double quotes: @"full moon"@. Scoped search will look in all textual search fields for occurrences of every keyword; only records in which all keywords occur at least once will be returned.
-
-h3. Operators
-
-The query language support some common operators to make a more fine-grained query. 
-
-
-If no operator is given, the query builder will determine a default operator based on the field type, i.e. LIKE for textual fields, equals for other field types. This default operator can be overridden in the [[Search definition]].
+The query language will separate keywords by whitespace, so @full moon@ will be parsed as a list of two keywords. To make it a single phrase, add double quotes: @"full moon"@. Scoped search will look in all textual search fields for occurrences of every keyword; only records in which all keywords occur at least once will be returned. If a keyword is numeric (e.g. @33@ or @-4.31@), numerical fields will be searched as well. A string that can be parsed as a date will also cause a search in date and datetime fields.
 
 h3. Logical operators
 
 The query language supports the logical AND OR and NOT operators, including some alternatives using symbols: & and && for the AND operator, | and || for the OR operator, and - and ! for the NOT operator. Note that by default, the AND operator is used to combine search keywords, so @full moon@ equals @full, moon@ and @full && moon@. Moreover, parenthesis are supported to structure you logic: <br /> @police (car || uniform), NOT(costume OR "village people")@
+
+h3. Comparison operators
+
+The query language support some common operators to make a more fine-grained query. The operators semantics depend on the type of the field. Moreover, by providing a field, only the specified field will be searched for the given value. Some examples: @> 44@, @username = root@, @created < 2009-01-01@.
+
+Some notes:
+
+|_. Operator |_. Symbol |_. Notes |
+| = | :eq | A case sensitive equality comparison for text fields, a normal equality comparison for numerical and temporal fields |
+| !=, <> | :ne | The inverse/negation of the = operator |
+| ~ | :like | Case insensitive occurrence/contains search for textual fields (LIKE) | 
+| !~ | :unlike | The inverse/negation of the ~ operator (NOT LIKE) |
+
+If no operator is given, the query builder will determine a default operator based on the field type, i.e. @~@ for textual fields, @=@ for other field types. This default operator can be overridden in the [[search definition]].
+
+h3. NULL operators
+
+It is possible to check if a field has any value or is set to the NULL value, using the @set?@ and @null?@ operators, following the field name: @set? deleted_at@, @null? error_messages@. Note that this is only supported if the field is included in the [[search definition]].
 
 h2. SQL query generation
 
