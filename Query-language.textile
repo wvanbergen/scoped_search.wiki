@@ -17,8 +17,8 @@ Some notes:
 |_. Operator |_. Symbol |_. Notes |
 | = | :eq | A case sensitive equality comparison for text fields, a normal equality comparison for numerical and temporal fields |
 | !=, <> | :ne | The inverse/negation of the = operator |
-| ~ | :like | Case insensitive occurrence/contains search for textual fields (LIKE) | 
-| !~ | :unlike | The inverse/negation of the ~ operator (NOT LIKE) |
+| ~ | :like | Case insensitive occurrence/contains search for textual fields (i.e. LIKE/ILIKE) |
+| !~ | :unlike | The inverse/negation of the ~ operator (NOT LIKE/ILIKE) |
 
 If no operator is given, the query builder will determine a default operator based on the field type, i.e. @~@ for textual fields, @=@ for other field types. This default operator can be overridden in the [[search definition]].
 
