@@ -13,6 +13,12 @@ SELECT * FROM people
 <code>Willem Wes</code>:
 <pre>
 SELECT * FROM people 
- WHERE (name LIKE ('%Willem%' OR description LIKE '%Willem%')
-   AND (name LIKE ('%Wes%' OR description LIKE '%Wes%')
+ WHERE (name LIKE '%Willem%' OR description LIKE '%Willem%')
+   AND (name LIKE '%Wes%' OR description LIKE '%Wes%')
+</pre>
+
+You can create phrases including spaces by using quotes. <code>"Great guy"</code>:
+<pre>
+SELECT * FROM people 
+ WHERE (name LIKE '%Great guy%' OR description LIKE '%Great guy%')
 </pre>
