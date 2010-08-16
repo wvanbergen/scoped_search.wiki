@@ -1,6 +1,4 @@
-h1. "scoped_search":http://github.com/wvanbergen/scoped_search/tree/master
-
-This simple plugin will make it easy to search your ActiveRecord models. Searching is performed using a query string, which should be passed to the named_scope <tt>search_for</tt> that uses SQL %LIKE% conditions for searching (ILIKE for Postgres). You can specify what fields should be used for searching.
+*scoped_search* is a simple Rails plugin that will make it easy to search your ActiveRecord models. Searching is performed using a query string, which should be passed to the named_scope <tt>search_for</tt> that uses SQL %LIKE% conditions for searching (ILIKE for Postgres). You can specify what fields should be used for searching.
 
 * "scoped_search installation":#INSTALLATION
 * "scoped_search usage":#USAGE
@@ -83,7 +81,7 @@ class Project < ActiveRecord::Base
   searchable_on :name, :description
   named_scope :accessible_by, lambda { |user| ... }
 end
-  
+
 # using chained named_scopes and will_paginate
 Project.accessible_by(current_user).search_for(params[:q]).paginate(:page => params[:page], :include => :tasks)
 
@@ -94,4 +92,4 @@ h2. License
 
 This plugin is released under the MIT license. 
 
-If you want to hack on this plugin or change it to suit your needs, see [[Hacking]] for some details about the internals. Please contact (willem AT vanbergen DOT org) if you have any suggestions or remarks. 
+If you want to hack on this plugin or change it to suit your needs, see the [[Development] page for some pointers. You can contact "wvanbergen":http://github.com/wvanbergen or "weshays":http://github.com/weshays by sending a github message.
