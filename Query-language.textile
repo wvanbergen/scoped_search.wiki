@@ -25,3 +25,9 @@ You can create phrases including spaces by using quotes. <code>"Great guy"</code
 SELECT * FROM people 
  WHERE (name LIKE '%Great guy%' OR description LIKE '%Great guy%')
 </pre>
+
+h2. Operators
+
+The query language supports the OR and NOT operator.
+
+h2. Date queries
