@@ -10,6 +10,21 @@ h2. Previous versions
 
 The following changes were incorporated in each *scoped_search* release.
 
+h3. Version 2.0
+
+* Complete rewrite, to support a more complex query language. It now supports operators, logical constructs including parentheses, NULL checks, searching in a single field only.
+* More fine-grained control over in what fields should be searched by using a new definition syntax. (The old syntax is still available for backwards compatibility.
+* Migrated testsuite from Test::Unit to RSpec.
+
+h3. Version 1.2
+
+* Ruby 1.9 compatibility
+
+h3. Version 1.1
+
+* Support for integer fields
+* RCov integrated in testuite
+
 h3. Version 1.0
 
 * "RDoc documentation":http://wvanbergen.github.com/scoped_search
