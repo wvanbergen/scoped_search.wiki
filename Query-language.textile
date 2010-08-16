@@ -2,16 +2,9 @@ The query language is simple, but supports several constructs. The query languag
 
 The searching is performed with the SQL @LIKE@ operator, or @ILIKE@ in PostgreSQL. Searching therefore is case insensitive, but this can be different in some DBMS's configurations. For example, the MySQL collation settings can have an impact on this.
 
-Supported constructs and keywords:
+h3. Keywords and phrases
 
-* words: <code>some search keywords</code>
-* phrases: <code>"a single search phrase"</code>
-* negation: <code>"look for this" -"but do not look for this phrase and this" -word</code>
-* OR words/phrases: <code>"Hello World" OR "Hello Moon"</code>
-* dates: mm/dd/yyyy, dd/mm/yyyy, yyyy/mm/dd, yyyy-mm-dd
-* date ranges: > date, >= date, < date, <= date, date TO date.  Examples: @> 09/27/1980@, @< 980-09-27@
-
-Below, the usage of these constructs is explained, including the SQL that will be generated when using them.
+The query language will separate keywords by whitespace, so @full moon@ will be parsed as a list of two keywords. To make it a single phrase, add double quotes: @"full moon"@. Scoped search will look in all textual search fields for occurrences of every keyword; only records in which all keywords occur at least once will be returned.
 
 h3. Operators
 
