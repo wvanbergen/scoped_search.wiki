@@ -31,6 +31,7 @@ h3. Searching in relations
 
 It is possible to search in fields of related tables as well. Every Rails relationship type is supported: i.e. @has_many@, @belongs_to@, @has_one@, @has_and_belongs_to_many@, <code>has_many => :through</code>.
 
+<pre><code>
 class User < ActiveRecord::Base
   belongs_to :account_type
   has_and_belongs_to_many :groups
@@ -38,6 +39,7 @@ class User < ActiveRecord::Base
   scoped_search :in => :groups, :on => :description
   scoped_search :in => :account_type, :on => :name
 end
+</code></pre>
 
 h3. Shorthand notation
 
