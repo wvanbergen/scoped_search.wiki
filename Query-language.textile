@@ -26,7 +26,7 @@ Some notes:
 
 If no operator is given, the query builder will determine a default operator based on the field type, i.e. @~@ for textual fields, @=@ for other field types. The default operator for a field can be overridden in the [[search definition]].
 
-When using a date to search a datetime field, the query is converted to return more logical results, e.g. @created = 2009-01-01@ becomes @(created >= "2009-01-01 00:00:00" AND created >= "2009-01-02 00:00:00")@
+When using a date to search a datetime field, the query is converted to return more logical results, e.g. @created = 2009-01-01@ becomes @(created >= "2009-01-01 00:00:00" AND created < "2009-01-02 00:00:00")@
 
 h3. NULL operators
 
