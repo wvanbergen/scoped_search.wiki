@@ -4,6 +4,7 @@ h2. Topics
 
 * [[Usage]]
 * [[Query language]]
+* [[Search-definition]]
 * [[Design and internals]]
 
 * [[Changelog]]
