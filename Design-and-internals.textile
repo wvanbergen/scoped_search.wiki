@@ -1,23 +1,37 @@
-The <strong>scoped_search</strong> plugin consists of three parts:
+The <strong>scoped_search</strong> plugin consists of several parts:
 
 * The query language parser;
 * The SQL conditions builder;
+* The syntax auto-completer;
 * The part that bolts the functionality onto ActiveRecord.
+* The GUI integration.
 
 h2. Query language parser
 
-File: "<code>lib/scoped_search/query_language_parser.rb</code>":http://github.com/wvanbergen/scoped_search/tree/master/lib/scoped_search/query_language_parser.rb
+File: "<code>lib/scoped_search/query_language/parser.rb</code>":http://github.com/wvanbergen/scoped_search/tree/master/lib/scoped_search/query_language/parser.rb
 
 This file parses the query string and returns the result as an array of search terms.
 
 h2. SQL conditions builder
 
-File: "<code>lib/scoped_search/query_conditions_builder.rb</code>":http://github.com/wvanbergen/scoped_search/tree/master/lib/scoped_search/query_conditions_builder.rb
+File: "<code>lib/scoped_search/query_builder.rb</code>":http://github.com/wvanbergen/scoped_search/tree/master/lib/scoped_search/query_builder.rb
 
 Creates WHERE clause conditions for every field that must be searched, using the array of search terms. This part is a bit DBMS specific.
+
+h2. Syntax auto-completer
+
+File: "<code>lib/scoped_search/auto_complete_builder.rb</code>":http://github.com/wvanbergen/scoped_search/tree/master/lib/scoped_search/auto_complete_builder.rb
+
+Get a part of a query and build a list of possible completion options according to the search syntax 
 
 h2. Integration with ActiveRecord
 
 File: "<code>lib/scoped_search.rb</code>":http://github.com/wvanbergen/scoped_search/tree/master/lib/scoped_search.rb</code>
 
-Adds the <code>searchable_on</code> method to the the <code>ActiveRecord::Base</code> class. Calling this method on a subclass will create the <code>search_for</code> named scope.
+Adds the <code>scoped_search</code> method to the the <code>ActiveRecord::Base</code> class. Calling this method on a subclass will create the <code>search_for</code> named scope and the <code>complete_for</code> method.
+
+h2. GUI Integration
+
+File: "<code>lib/scoped_search/rails_helper.rb</code>":http://github.com/wvanbergen/scoped_search/tree/master/lib/scoped_search/rails_helper.rb</code>
+
+Adds the <code>auto_complete_field_tag</code> widget and the <code>sort</code> method to the the <code>ActionController::Base</code> class. 
