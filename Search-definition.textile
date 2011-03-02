@@ -9,7 +9,18 @@ end
 
 h3. Setting a field alias
 
-It is possible to set a field alias, so that the alias can used in queries as well besides the actual field name:
+It is possible to set a field alias, so that the alias can used in queries as well as the actual field name:
+
+<pre><code>
+class User < ActiveRecord::Base
+  scoped_search :on => :username, :alias => :login
+  scoped_search :on => :last_name, :aliases => [:surname, :name]
+end
+</code></pre>
+
+h3. Renaming a field
+
+It is possible to rename a field, so that the new name can used in queries instead of the actual field name:
 
 <pre><code>
 class User < ActiveRecord::Base
@@ -25,6 +36,16 @@ By default, scoped search uses the @LIKE@ operator for textual fields, and the e
 <pre><code>
 class User < ActiveRecord::Base
   scoped_search :on => :username, :default_operator => :eq
+end
+</code></pre>
+
+h3. Setting the default sort
+
+By default, scoped search doesn't sort the results of a query. You can ovverride this behavior as follows:
+
+<pre><code>
+class User < ActiveRecord::Base
+  scoped_search :on => :username, :default_order => true
 end
 </code></pre>
 
