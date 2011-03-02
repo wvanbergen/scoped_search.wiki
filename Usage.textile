@@ -2,7 +2,7 @@ First, you have to specify in what columns should be searched:
 
 <pre><code>
 class User < ActiveRecord::Base
-  searchable_on :first_name, :last_name
+  scoped_search :on [:first_name, :last_name]
 end
 </code></pre>
 
@@ -13,16 +13,6 @@ This can be empty or nil, in which case all no search conditions are set (and al
 User.search_for(params[:q]).each { |project| ... }
 </code></pre>
 
-If you want to load a lot or most of the columns in a table you can specify the *except* option:
-
-<pre><code>
-class User < ActiveRecord::Base
-  searchable_on :except => [:id, :created_at, :updated_at]  
-end
-</code></pre>
-
-*Note:* There is also an *only* option but it is the default and it is not required.
-
 h2. Search associated records
 
 You can also search on associate models.  This works with *belongs_to*, *has_one*, *has_many*, 
@@ -31,20 +21,22 @@ You can also search on associate models.  This works with *belongs_to*, *has_one
 <pre><code>
 class User < ActiveRecord::Base
   has_many: notes
-  searchable_on :first_name, :last_name, :notes_title, :notes_content
+  scoped_search :on [:first_name, :last_name]
+  scoped_search :in => :notes, :on => :title
+  scoped_search :in => :notes, :on => :content
 end
 </code></pre>
 
 h2. Leveraging named_scope
 
-This functionality is build on named_scope. The searchable_on statement creates 
+This functionality is build on named_scope. The scoped_search statement creates 
 a named_scope *search_for*. Because of this, you can actually chain the call with
 other scopes. For example, this can be very useful if you only want to search in 
 projects that are accessible by a given user.
 
 <pre><code>
 class Project < ActiveRecord::Base
-  searchable_on :name, :description
+  scoped_search [:name, :description]
   named_scope :accessible_by, lambda { |user| ... }
 end
 
