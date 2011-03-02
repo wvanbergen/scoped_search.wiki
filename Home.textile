@@ -29,6 +29,7 @@ Run <code>rake gems:install</code> to install the gem.
 h2. Additional resources
 
 * wvanbergen's "blog posts":http://techblog.floorplanner.com/tag/scoped_search
+* a simple "demo application of the scoped_search GUI":/abenari/scoped_search_demo_app
 * "Outdated using scoped search":http://flaviogranero.com/2008/12/26/ruby-gem-escopo-de-busca-facil-no-activerecord/ in Portuguese
 * "Very short usage introduction":http://peter.athega.se/2008/9/22/gott-och-blandat-2  in Swedish
 * "RDoc":http://rdoc.info/projects/wvanbergen/scoped_search
