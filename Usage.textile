@@ -2,7 +2,7 @@ First, you have to specify in what columns should be searched:
 
 <pre><code>
 class User < ActiveRecord::Base
-  scoped_search :on [:first_name, :last_name]
+  scoped_search :on => [:first_name, :last_name]
 end
 </code></pre>
 
