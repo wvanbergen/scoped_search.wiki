@@ -21,7 +21,7 @@ You can also search on associate models.  This works with *belongs_to*, *has_one
 <pre><code>
 class User < ActiveRecord::Base
   has_many: notes
-  scoped_search :on [:first_name, :last_name]
+  scoped_search :on => [:first_name, :last_name]
   scoped_search :in => :notes, :on => :title
   scoped_search :in => :notes, :on => :content
 end
