@@ -1,4 +1,4 @@
-The development branch of scoped_search now implements a full text searching on postgresql. This allows for indexes to be used during searching which can increase query speed to near sphinx / lucene levels.
+The master branch of scoped_search now implements a full text searching on postgresql. This allows for indexes to be used during searching which can increase query speed to near sphinx / lucene levels.
 A free text search for "friend" will also find related words such as friends and friendly.
 
 The definition for using the free text feature is the following (where english is the locale).
