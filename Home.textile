@@ -5,6 +5,7 @@ h2. Topics
 * [[Usage]]
 * [[Query language]]
 * [[Search-definition]]
+* [[Free Text]]
 * [[Design and internals]]
 
 * [[Changelog]]
