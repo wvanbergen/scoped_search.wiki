@@ -24,8 +24,7 @@ It is possible to rename a field, so that the new name can used in queries inste
 
 <pre><code>
 class User < ActiveRecord::Base
-  scoped_search :on => :username, :alias => :login
-  scoped_search :on => :last_name, :aliases => [:surname, :name]
+  scoped_search :on => :username, :rename => :login
 end
 </code></pre>
 
