@@ -72,6 +72,22 @@ class User < ActiveRecord::Base
 end
 </code></pre>
 
+h3. Value Auto-completion
+
+You can enable value auto-completion by adding <code>:complete_value => true</code> to the declaration line.
+
+<pre><code>
+  scoped_search :on => :title, :complete_value => true
+</code></pre>
+
+By default suggested values are drawn from the database.  The user will be able  to select from the list, or start typing to make the list shorter.
+
+This solution fits many cases, but sometimes the possible values are a known set of values, that are not necessarily in the database.  In that case you can specify a hash with human-readable labels and corresponding values and the database will not be consulted at all.
+
+<pre><code>
+  scoped_search :on => status, :complete_value => {:offline => 0, :online => 1, :away => 2}
+</code></pre>
+
 h3. Shorthand notation
 
 As shorthand, you can use an array to specify multiple fields in one line using an array:
