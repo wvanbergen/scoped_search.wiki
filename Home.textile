@@ -24,11 +24,11 @@ gem 'jquery-ui-rails'</code></pre>
 
 Add the following tag to your view:
 <pre><code><%= text_field_tag("search", value,
-                           :class => 'autocomplete-input form-control',
-                           :autocomplete => 'off',
-                           :placeholder  => 'Search ..',
-                           :'data-url'   => "#{path}/auto_complete_search")
-        %></code></pre>
+                   :class => 'autocomplete-input form-control',
+                   :autocomplete => 'off',
+                   :placeholder  => 'Search ..',
+                   :'data-url'   => "#{path}/auto_complete_search")
+%></code></pre>
 
 And add this to your application.js:
 <pre><code>//= require jquery-ui/completer</code></pre>
