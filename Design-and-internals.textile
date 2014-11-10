@@ -32,6 +32,6 @@ Adds the <code>scoped_search</code> method to the the <code>ActiveRecord::Base</
 
 h2. GUI Integration
 
-File: "<code>lib/scoped_search/rails_helper.rb</code>":http://github.com/wvanbergen/scoped_search/tree/master/lib/scoped_search/rails_helper.rb</code>
+Files in: "<code>app/assets</code>":https://github.com/wvanbergen/scoped_search/tree/master/app/assets</code>
 
-Adds the <code>auto_complete_field_tag</code> widget and the <code>sort</code> method to the the <code>ActionController::Base</code> class. 
+Adds the scoped search javascript and css of the auto-completer widget. 
