@@ -22,8 +22,23 @@ To use the auto completer javascript based ui you'll need to include jquery-ui, 
 <pre><code>gem 'jquery-rails'
 gem 'jquery-ui-rails'</code></pre>
 
+Add the following tag to your view:
+<pre><code><%= text_field_tag("search", value,
+                           :class => 'autocomplete-input form-control',
+                           :autocomplete => 'off',
+                           :placeholder  => 'Search ..',
+                           :'data-url'   => "#{path}/auto_complete_search")
+        %></code></pre>
+
 And add this to your application.js:
 <pre><code>//= require jquery-ui/completer</code></pre>
+<pre><code>// run the auto completer script on first focus
+$(document).on('focus', "#search", function(e) {
+    if ($(".autocomplete-clear").length == 0) {
+        $('#search').scopedSearch();
+    }
+});
+</code></pre>
 In your application.css, require the corresponding CSS module:
  <pre><code>*= require jquery-ui/completer</code></pre> 
 
