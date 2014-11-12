@@ -30,13 +30,13 @@ h3. Keywords
 
 Scoped search will automatically parse keywords for queries. Inputting queries with any of these keywords may lead to unexpected behaviour.
 
-|_. Keyword |_. Symbol |_. Example
-| and | :and | 'fish and chips'
-| or | :or | 'fish or chips'
-| not | :not | 'fish not chips'
-| before | :lt | 'fish before chips'
-| after | :gt | 'fish after chips'
-| at | :eq | 'fish at chips'
+|_. Keyword |_. Symbol |_. Example |
+| and | :and | 'fish and chips' |
+| or | :or | 'fish or chips' |
+| not | :not | 'fish not chips' |
+| before | :lt | 'fish before chips' |
+| after | :gt | 'fish after chips' |
+| at | :eq | 'fish at chips' |
 
 When using a date to search a datetime field, the query is converted to return more logical results, e.g. @created = 2009-01-01@ becomes @(created >= "2009-01-01 00:00:00" AND created < "2009-01-02 00:00:00")@
 
