@@ -28,6 +28,25 @@ class User < ActiveRecord::Base
 end
 </code></pre>
 
+h3. Setting validations
+
+Validation could be set for a field. 
+A validator is a lambda that receives the value as entered by the user and returns @true@ if the value is valid for the field.
+__Note: the value would be used in an @if@ statement, so everything that is not @nil@ or false would be considered as @true@.__
+
+For convenience, there are two preset validators:
+* For integer values: @ScopedSearch::Validators::INTEGER@
+* For numeric values: @ScopedSearch::Validators::NUMERIC@
+
+Examples:
+<pre><code>
+class User < ActiveRecord::Base
+  scoped_search :on => :user_id, :validator => ScopedSearch::Validators::INTEGER
+  scoped_search :on => :price, :validator => ScopedSearch::Validators::NUMERIC
+  scoped_search :on => :predefined_text, :validator => ->(value) { !!(value =~ /^(aa|bb|cc)$/) }
+end
+</code></pre>
+
 h3. Setting the default operator
 
 By default, scoped search uses the @LIKE@ operator for textual fields, and the equals operator for other fields types. You can ovverride this behavior as follows:
