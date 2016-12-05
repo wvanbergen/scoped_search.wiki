@@ -2,7 +2,7 @@ The master branch of scoped_search now implements a full text searching on postg
 A free text search for "friend" will also find related words such as friends and friendly.
 
 The definition for using the free text feature is the following (where english is the locale).
-<pre>scoped_search :on => :name, :full_text_search => :english</pre>
+<pre>scoped_search on: :name, full_text_search: :english</pre>
 
 To gain the speed benefit an index must be manually created:
 <pre>CREATE INDEX widgets_name_full_text_search ON widgets USING gin(to_tsvector('english', name));</pre>
