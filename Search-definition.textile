@@ -86,8 +86,8 @@ class User < ActiveRecord::Base
   belongs_to :account_type
   has_and_belongs_to_many :groups
 
-  scoped_search :in => :groups, :on => :description
-  scoped_search :in => :account_type, :on => :name
+  scoped_search :relation => :groups, :on => :description
+  scoped_search :relation => :account_type, :on => :name
 end
 </code></pre>
 
@@ -114,7 +114,7 @@ As shorthand, you can use an array to specify multiple fields in one line using 
 <pre><code>
 class User < ActiveRecord::Base
   scoped_search :on => [:first_name, :last_name]
-  scoped_search :in => :groups, :on => [:name, :description]
+  scoped_search :relation => :groups, :on => [:name, :description]
 end
 </code></pre>
 
