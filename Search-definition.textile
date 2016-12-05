@@ -2,8 +2,8 @@ Scoped search requires you to define the fields you want to search in:
 
 <pre><code>
 class User < ActiveRecord::Base
-  scoped_search :on => :first_name
-  scoped_search :on => :last_name
+  scoped_search on: :first_name
+  scoped_search on: :last_name
 end
 </code></pre>
 
@@ -13,8 +13,8 @@ It is possible to set a field alias, so that the alias can used in queries as we
 
 <pre><code>
 class User < ActiveRecord::Base
-  scoped_search :on => :username, :aliases => [:login]
-  scoped_search :on => :last_name, :aliases => [:surname, :name]
+  scoped_search on: :username, aliases: [:login]
+  scoped_search on: :last_name, aliases: [:surname, :name]
 end
 </code></pre>
 
@@ -24,7 +24,7 @@ It is possible to rename a field, so that the new name can used in queries inste
 
 <pre><code>
 class User < ActiveRecord::Base
-  scoped_search :on => :username, :rename => :login
+  scoped_search on: :username, rename: :login
 end
 </code></pre>
 
@@ -41,9 +41,9 @@ For convenience, there are two preset validators:
 Examples:
 <pre><code>
 class User < ActiveRecord::Base
-  scoped_search :on => :user_id, :validator => ScopedSearch::Validators::INTEGER
-  scoped_search :on => :price, :validator => ScopedSearch::Validators::NUMERIC
-  scoped_search :on => :predefined_text, :validator => ->(value) { !!(value =~ /^(aa|bb|cc)$/) }
+  scoped_search on: :user_id, validator: ScopedSearch::Validators::INTEGER
+  scoped_search on: :price, validator: ScopedSearch::Validators::NUMERIC
+  scoped_search on: :predefined_text, validator: ->(value) { !!(value =~ /^(aa|bb|cc)$/) }
 end
 </code></pre>
 
@@ -53,7 +53,7 @@ By default, scoped search uses the @LIKE@ operator for textual fields, and the e
 
 <pre><code>
 class User < ActiveRecord::Base
-  scoped_search :on => :username, :default_operator => :eq
+  scoped_search on: :username, default_operator: :eq
 end
 </code></pre>
 
@@ -63,7 +63,7 @@ By default, scoped search doesn't sort the results of a query. You can ovverride
 
 <pre><code>
 class User < ActiveRecord::Base
-  scoped_search :on => :username, :default_order => true
+  scoped_search on: :username, default_order: true
 end
 </code></pre>
 
@@ -73,7 +73,7 @@ By default, scoped search will search in every specified field if no explicit fi
 
 <pre><code>
 class User < ActiveRecord::Base
-  scoped_search :on => :username, :only_explicit => true
+  scoped_search on: :username, only_explicit: true
 end
 </code></pre>
 
@@ -86,8 +86,8 @@ class User < ActiveRecord::Base
   belongs_to :account_type
   has_and_belongs_to_many :groups
 
-  scoped_search :relation => :groups, :on => :description
-  scoped_search :relation => :account_type, :on => :name
+  scoped_search relation: :groups, on: :description
+  scoped_search relation: :account_type, on: :name
 end
 </code></pre>
 
@@ -98,7 +98,7 @@ h3. Value Auto-completion
 You can enable value auto-completion by adding <code>:complete_value => true</code> to the declaration line.
 
 <pre><code>
-  scoped_search :on => :title, :complete_value => true
+  scoped_search on: :title, complete_value: true
 </code></pre>
 
 By default suggested values are drawn from the database.  The user will be able  to select from the list, or start typing to make the list shorter.
@@ -106,7 +106,7 @@ By default suggested values are drawn from the database.  The user will be able 
 This solution fits many cases, but sometimes the possible values are a known set of values, that are not necessarily in the database.  In that case you can specify a hash with human-readable labels and corresponding values and the database will not be consulted at all.
 
 <pre><code>
-  scoped_search :on => status, :complete_value => {:offline => 0, :online => 1, :away => 2}
+  scoped_search on: status, complete_value: {offline: 0, online: 1, away: 2}
 </code></pre>
 
 h3. Shorthand notation
@@ -115,8 +115,8 @@ As shorthand, you can use an array to specify multiple fields in one line using 
 
 <pre><code>
 class User < ActiveRecord::Base
-  scoped_search :on => [:first_name, :last_name]
-  scoped_search :relation => :groups, :on => [:name, :description]
+  scoped_search on: [:first_name, :last_name]
+  scoped_search relation: :groups, on: [:name, :description]
 end
 </code></pre>
 
