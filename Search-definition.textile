@@ -20,7 +20,7 @@ end
 
 h3. Renaming a field
 
-It is possible to rename a field, so that the new name can used in queries instead of the actual field name:
+It is possible to rename a field, so that the new name can be used in queries instead of the actual field name:
 
 <pre><code>
 class User < ActiveRecord::Base
