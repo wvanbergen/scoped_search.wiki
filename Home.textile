@@ -4,7 +4,8 @@ h2. Topics
 
 * [[Usage]]
 * [[Query language]]
-* [[Search-definition]]
+* [[Search definition]]
+* [[Autocompletion]]
 * [[Free Text]]
 * [[Design and internals]]
 
@@ -12,34 +13,12 @@ h2. Topics
 
 h2. Installing scoped_search
 
-To install the gem simply add the following line to the Gemfile, and run bundle install
+To install the gem simply add the following line to the Gemfile, and run @bundle install@:
 <pre><code>gem 'scoped_search'</code></pre>
 
-To use the auto completer javascript based ui you'll need to include jquery-ui, there are several ways to include jquery-ui, for example, add to the Gemfile:
-<pre><code>gem 'jquery-rails'
-gem 'jquery-ui-rails'</code></pre>
+Once installed, start adding @scoped_search@ definitions to models that need it, and you can then call @ExampleModel.search_for('name = foo')@. See [[Usage]] for more examples.
 
-Add the following tag to your view:
-<pre><code><%= text_field_tag("search", value,
-                   :class => 'autocomplete-input form-control',
-                   :autocomplete => 'off',
-                   :placeholder  => 'Search ..',
-                   :'data-url'   => "#{path}/auto_complete_search")
-%></code></pre>
-
-And add this to your application.js:
-<pre><code>//= require jquery-ui/completer</code></pre>
-<pre><code>// run the auto completer script on first focus
-$(document).on('focus', "#search", function(e) {
-    if ($(".autocomplete-clear").length == 0) {
-        $('#search').scopedSearch();
-    }
-});
-</code></pre>
-In your application.css, require the corresponding CSS module:
- <pre><code>*= require jquery-ui/completer</code></pre> 
-
-*Note:* Older versions of jquery-ui used @jquery.ui.completer@ syntax for the require
+To use the auto completer JavaScript-based UI, you will also need jquery-ui installed. More information on the [[Autocompletion]] wiki page.
 
 h2. Additional resources
 
