@@ -46,6 +46,16 @@ h3. NULL operators
 
 It is possible to check if a field has any value or is set to the NULL value, using the @set?@ and @null?@ operators, following the field name: @set? deleted_at@, @null? error_messages@. Note that this is only supported if the field is included in the [[search definition]].
 
+h3. Temporal comparisons
+
+Date/datetime/timestamp fields can be compared with temporal or date values. The following syntaxes are supported to specify dates on the right hand side of an expression:
+
+* @today@, @yesterday@
+* @5 minutes ago@, @1 hour ago@, @7 days ago@ etc. (hours, minutes, days, weeks, months, years)
+* any format supported by @DateTime.parse@ ("docs":https://ruby-doc.org/stdlib-2.3.1/libdoc/date/rdoc/DateTime.html#method-c-parse), e.g. @2017-05-10@, @10th May 2017@
+
+The relative, right hand side of the expression is first converted into an absolute date, e.g. on the 10th May 2017, entering @created_at < "3 days ago"@ will first be converted to @created_at < 2017-05-07@. Once relative dates are converted, it is compared numerically. All records with a lower @created_at@ date will be returned, older than 2017-05-07.
+
 h2. SQL query generation
 
 *Note:* scoped_search includes adapters for every DBMS to make sure that the generated SQL will return the same records for every DBMS type. Because of this, the generated SQL might differ among DBMSs.
