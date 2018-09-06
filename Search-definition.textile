@@ -59,7 +59,7 @@ end
 
 h3. Setting the default sort
 
-By default, scoped search doesn't sort the results of a query. You can ovverride this behavior as follows:
+By default, scoped search doesn't sort the results of a query. You can override this behavior as follows:
 
 <pre><code>
 class User < ActiveRecord::Base
@@ -148,6 +148,12 @@ The method must return a hash containing any of these keys:
 * @:parameter@ - array of parameters to be inserted into condition @?@ placeholders
 * @:include@ - symbol, string or array of associations to be included in the scope ("ActiveRecord::QueryMethods#includes":http://api.rubyonrails.org/classes/ActiveRecord/QueryMethods.html#method-i-includes)
 * @:joins@ - symbol, string or array of model associations to join to ("ActiveRecord::QueryMethods#joins":http://api.rubyonrails.org/classes/ActiveRecord/QueryMethods.html#method-i-joins)
+
+To adjust the list of operators used for auto-completion:
+
+<pre><code>
+scoped_search relation: :houses, on: :name, ext_method: :find_by_house, operators: ['=', '!=', '>', '<', '<=', '>=', '~', '!~', '^', '!^']
+</code></pre>
 
 h2. Backwards compatibility with 0.x, 1.x
 
