@@ -106,8 +106,21 @@ By default suggested values are drawn from the database.  The user will be able 
 This solution fits many cases, but sometimes the possible values are a known set of values, that are not necessarily in the database.  In that case you can specify a hash with human-readable labels and corresponding values and the database will not be consulted at all.
 
 <pre><code>
-  scoped_search on: status, complete_value: {offline: 0, online: 1, away: 2}
+  scoped_search on: :status, complete_value: {offline: 0, online: 1, away: 2}
 </code></pre>
+
+h3. Value translation
+
+Value translation allows certain values to be transformed when the search is performed. It can be enabled by adding the <code>value_translation</code> option to the declaration line. The value for this option should be a mapping function, which will be invoked during search with the value provided by the user. It has to return a value which will be used in the search, returning <code>nil</code> is not allowed. The user can also specify an array of <code>special_values</code>. Values specified there will automatically pass validation without having to be specified in the validator. The special values are also offered to the user during autocompletion.
+
+<pre><code>
+  scoped_search relation: :user, on: :id
+                value_translation: ->(value) { value == 'current' ? User.current.id : value },
+                validator: ->(value) { value =~ /[0-9]+/ }
+                special_values: %w(current)
+</code></pre>
+
+The snippet above will make search <code>user.id = current</code> translate to <code>user.id = 4</code> (if the ID of the user executing the query is 4) which will then be evaluated.
 
 h3. Shorthand notation
 
