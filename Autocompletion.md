@@ -19,6 +19,10 @@ And with an operator, it can supply values:
     > User.complete_for('first_name =')
     => ["first_name = John", "first_name = Jane"]
 
+Customize search filter, in this example all returned values will be filtered by current user:
+
+    > model.complete_for(params[:search], value_filter: { user_id: current_user.id })
+
 ## jQuery integration
 
 A `scopedSearch` function is added via the asset pipeline to jQuery to add autocompletion support to text inputs using a [categorized autocomplete](https://jqueryui.com/autocomplete/#categories).
