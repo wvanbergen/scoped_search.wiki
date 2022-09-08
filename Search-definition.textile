@@ -114,7 +114,7 @@ h3. Value translation
 Value translation allows certain values to be transformed when the search is performed. It can be enabled by adding the <code>value_translation</code> option to the declaration line. The value for this option should be a mapping function, which will be invoked during search with the value provided by the user. It has to return a value which will be used in the search, returning <code>nil</code> is not allowed. The user can also specify an array of <code>special_values</code>. Values specified there will automatically pass validation without having to be specified in the validator. The special values are also offered to the user during autocompletion.
 
 <pre><code>
-  scoped_search relation: :user, on: :id
+  scoped_search relation: :user, on: :id,
                 value_translation: ->(value) { value == 'current' ? User.current.id : value },
                 validator: ->(value) { value =~ /[0-9]+/ }
                 special_values: %w(current)
